@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Династия Романовых</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Экран 1: Карта уровней -->
+        <div id="level-screen" class="screen active">
+            <h1>Династия Романовых</h1>
+            <p class="subtitle">Отвечайте правильно, чтобы открыть следующую историческую личность.</p>
+            <div id="levels-grid" class="levels-grid"></div>
+        </div>
+
+        <!-- Экран 2: Игровой процесс -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <span id="level-indicator">Уровень 1</span>
+                <span id="question-counter">Вопрос 1 из 3</span>
+            </div>
+            
+            <div class="character-card">
+                <img id="character-img" src="" alt="Историческая личность">
+                <h2 id="character-name">Имя персонажа</h2>
+            </div>
+
+            <div class="question-box">
+                <p id="question-text">Текст вопроса?</p>
+                <div id="answers-container" class="answers-grid"></div>
+            </div>
+        </div>
+
+        <!-- Экран 3: Уровень пройден! (НОВАЯ АНИМАЦИЯ) -->
+        <div id="level-clear-screen" class="screen">
+            <div class="level-clear-badge">
+                <span class="star-icon">👑</span>
+            </div>
+            <h1 class="clear-title">Эпоха покорена!</h1>
+            <h2 id="clear-character-name" class="clear-subtitle">Пётр I</h2>
+            <div class="fact-box">
+                <span class="fact-label">Историческая справка:</span>
+                <p id="clear-fact-text">Интересный факт о правителе.</p>
+            </div>
+            <button id="next-level-map-btn" class="btn-primary">Продолжить путь по карте</button>
+        </div>
+
+        <!-- Экран 4: Ошибка на уровне -->
+        <div id="fail-screen" class="screen">
+            <h1 class="fail-title">Неверный ответ!</h1>
+            <p class="subtitle">Пройденные ранее уровни сохранены. Попробуйте покорить эту эпоху снова.</p>
+            <button id="back-to-map-btn" class="btn-primary">Вернуться на карту</button>
+        </div>
+
+        <!-- Экран 5: Торжественный финал (Грамота) -->
+        <div id="win-screen" class="screen">
+            <div class="certificate">
+                <div class="cert-header">ЖАЛОВАННАЯ ГРАМОТА</div>
+                <p class="cert-text">Настоящим удостоверяется, что путник успешно прошёл все испытания эпох и доказал глубокое знание истории дома Романовых.</p>
+                
+                <div class="cert-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Звание:</span>
+                        <span id="final-rank" class="stat-value">Магистр истории</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ошибок допущено:</span>
+                        <span id="final-mistakes" class="stat-value">0</span>
+                    </div>
+                </div>
+
+                <div class="wax-seal">
+                    <span>УТВЕРЖДЕНО</span>
+                </div>
+            </div>
+            <button id="restart-game-btn" class="btn-primary">Начать новый путь</button>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
