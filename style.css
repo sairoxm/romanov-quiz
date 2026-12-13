@@ -1,7 +1,3 @@
-:root {
-    color-scheme: only light;
-}
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -23,7 +19,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Основной свиток с двойной внутренней рамкой */
 .container {
     background-color: #f4e8cc;
     background-image: radial-gradient(circle, #fbf3df 0%, #e4cfa3 100%);
@@ -40,7 +35,6 @@ body {
     z-index: 2;
 }
 
-/* Декоративная внутренняя рамка пергамента */
 .container::before {
     content: "";
     position: absolute;
@@ -53,7 +47,6 @@ body {
     pointer-events: none;
 }
 
-/* Золотые уголки-виньетки */
 .container::after {
     content: "✦";
     position: absolute;
@@ -110,7 +103,6 @@ h1 {
     font-style: italic;
 }
 
-/* === АНИМАЦИЯ ПРОЙДЕННОГО УРОВНЯ === */
 .level-clear-badge {
     width: 92px;
     height: 92px;
@@ -167,7 +159,6 @@ h1 {
     font-style: italic;
 }
 
-/* === КАРТА УРОВНЕЙ С РОЗОЙ ВЕТРОВ === */
 .levels-grid {
     position: relative;
     width: 100%;
@@ -189,7 +180,6 @@ h1 {
     overflow: hidden;
 }
 
-/* Старинный компас в правом нижнем углу карты */
 .compass-rose {
     position: absolute;
     bottom: 18px;
@@ -216,7 +206,6 @@ h1 {
     font-weight: bold;
     letter-spacing: 1px;
 }
-
 .level-node-wrapper {
     position: relative;
     z-index: 2;
@@ -296,7 +285,6 @@ h1 {
     white-space: nowrap;
 }
 
-/* === ИГРОВОЙ ЭКРАН === */
 .header {
     display: flex;
     justify-content: space-between;
@@ -308,7 +296,6 @@ h1 {
     color: #704e32;
 }
 
-/* Портрет в золотой медальонной рамке */
 .character-card img {
     width: 156px;
     height: 156px;
@@ -362,7 +349,6 @@ h1 {
     cursor: default;
 }
 
-/* Подсветка правильного и неправильного ответа при клике */
 .answer-btn.correct-choice {
     background-color: #3e6b48 !important;
     border-color: #234229 !important;
@@ -397,7 +383,6 @@ h1 {
     background-color: #7a2325;
 }
 
-/* === ФИНАЛЬНАЯ ГРАМОТА === */
 .certificate {
     border: 4px double #8c6239;
     background-color: #fbf3df;
@@ -443,434 +428,87 @@ h1 {
 
 .stat-label {
     font-size: 13px;
-color: #704e32;
-text-transform: uppercase;
+    color: #704e32;
+    text-transform: uppercase;
 }
+
 .stat-value {
-font-size: 19px;
-font-weight: bold;
-color: #5c1a1b;
+    font-size: 19px;
+    font-weight: bold;
+    color: #5c1a1b;
 }
+
 .wax-seal {
-width: 96px;
-height: 96px;
-margin: 10px auto 0;
-border-radius: 50%;
-background: radial-gradient(circle at 35% 35%, #a82828, #631111);
-border: 4px dashed #420909;
-box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.5);
-display: flex;
-align-items: center;
-justify-content: center;
-transform: rotate(-12deg);
-animation: stamp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 96px;
+    height: 96px;
+    margin: 10px auto 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #a82828, #631111);
+    border: 4px dashed #420909;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    animation: stamp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 .wax-seal span {
-color: #f5df9d;
-font-size: 11px;
-font-weight: bold;
-letter-spacing: 1px;
-border: 1px solid rgba(245, 223, 157, 0.5);
-padding: 4px;
-border-radius: 4px;
+    color: #f5df9d;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid rgba(245, 223, 157, 0.5);
+    padding: 4px;
+    border-radius: 4px;
 }
+
 @keyframes stamp {
-0% { transform: scale(2.5) rotate(0deg); opacity: 0; }
-100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    0% { transform: scale(2.5) rotate(0deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-12deg); opacity: 1; }
 }
+
 #confetti-canvas {
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-pointer-events: none;
-z-index: 1;
-}
----
-
-### Шаг 2. Замени весь код в файле `script.js`
-Здесь добавлена роза ветров на карту и плавная подсветка выбранного ответа (зеленый/красный) перед переключением. Открой `script.js`, выдели всё (`Ctrl + A`), удали (`Delete`), вставь этот код и сохрани (`Ctrl + S`):
-
-```javascript
-const gameData = [
-    {
-        level: 1,
-        character: "Михаил Фёдорович",
-        image: "images/4.jpg",
-        fact: "При избрании на царство в 1613 году Михаилу было всего 16 лет. Его правление положило конец Смутному времени и положило начало 300-летней династии Романовых.",
-        questions: [
-            {
-                text: "В каком году Земский собор избрал Михаила Фёдоровича Романова на русское царство?",
-                options: ["1612", "1613", "1618", "1645"],
-                correct: 1
-            },
-            {
-                text: "Кем приходился Михаилу Фёдоровичу патриарх Филарет, фактически соправительствовавший с ним?",
-                options: ["Дядей", "Старшим братом", "Отцом", "Дедом"],
-                correct: 2
-            },
-            {
-                text: "Какой мирный договор со Швецией был заключён в 1617 году, лишивший Россию выхода к Балтийскому морю?",
-                options: ["Столбовский мир", "Деулинское перемирие", "Поляновский мир", "Андрусовское перемирие"],
-                correct: 0
-            }
-        ]
-    },
-    {
-        level: 2,
-        character: "Пётр I",
-        image: "images/1.jpg",
-        fact: "Пётр I прорубил «окно в Европу», создал регулярный российский флот, реформировал армию, ввёл новый календарь и провозгласил Россию империей в 1721 году.",
-        questions: [
-            {
-                text: "В каком году был основан Санкт-Петербург?",
-                options: ["1703", "1721", "1698", "1712"],
-                correct: 0
-            },
-            {
-                text: "Какой титул принял Пётр I после победы в Северной войне в 1721 году?",
-                options: ["Царь всея Руси", "Император Всероссийский", "Великий князь", "Генералиссимус"],
-                correct: 1
-            },
-            {
-                text: "Как назывался закон, устанавливавший порядок продвижения на государственной и военной службе?",
-                options: ["Соборное уложение", "Табель о рангах", "Жалованная грамота", "Указ о единонаследии"],
-                correct: 1
-            }
-        ]
-    },
-    {
-        level: 3,
-        character: "Екатерина II",
-        image: "images/2.jpg",
-        fact: "За 34 года правления Екатерины II население России выросло почти вдвое, к империи были присоединены Крым и Северное Причерноморье, а Эрмитаж стал одной из главных коллекций мира.",
-        questions: [
-            {
-                text: "Как в историографии называют политику, проводимую Екатериной II?",
-                options: ["Смутное время", "Просвещённый абсолютизм", "Оттепель", "Контрреформы"],
-                correct: 1
-            },
-            {
-                text: "Какой документ был принят Екатериной II в 1785 году и закрепил привилегии дворянства?",
-                options: ["Манифест о вольности дворянства", "Жалованная грамота дворянству", "Наказ Уложенной комиссии", "Указ о вольных хлебопашцах"],
-                correct: 1
-            },
-            {
-                text: "Какое крупное народное восстание произошло в годы правления Екатерины II (1773–1775)?",
-                options: ["Восстание Степана Разина", "Восстание Емельяна Пугачёва", "Медный бунт", "Восстание Кондратия Булавина"],
-                correct: 1
-            }
-        ]
-    },
-    {
-        level: 4,
-        character: "Александр II",
-        image: "images/3.jpg",
-        fact: "Александр II вошёл в историю как Царь-Освободитель: помимо отмены крепостного права в 1861 году, он провёл земскую, судебную, образовательную и военную реформы.",
-        questions: [
-            {
-                text: "Какое прозвище получил Александр II в истории за свои реформы?",
-                options: ["Миротворец", "Освободитель", "Палкин", "Благословенный"],
-                correct: 1
-            },
-            {
-                text: "В каком году Александр II подписал Манифест об отмене крепостного права?",
-                options: ["1855", "1861", "1864", "1874"],
-                correct: 1
-            },
-            {
-                text: "Какая из перечисленных реформ НЕ проводилась в правление Александра II?",
-                options: ["Земская реформа", "Судебная реформа", "Военная реформа", "Денежная реформа Витте"],
-                correct: 3
-            }
-        ]
-    },
-    {
-        level: 5,
-        character: "Николай II",
-        image: "images/5.jpg",
-        fact: "В эпоху Николая II Россия переживала бурный промышленный подъём и «Серебряный век» культуры, но революционные потрясения 1917 года привели к падению монархии.",
-        questions: [
-            {
-                text: "В каком году был подписан Манифест «Об усовершенствовании государственного порядка», учредивший Государственную думу?",
-                options: ["1894", "1905", "1914", "1917"],
-                correct: 1
-            },
-            {
-                text: "Кто из государственных деятелей в правление Николая II провёл масштабную аграрную реформу?",
-                options: ["С. Ю. Витте", "П. А. Столыпин", "К. П. Победоносцев", "П. Н. Милюков"],
-                correct: 1
-            },
-            {
-                text: "В каком году Николай II отрёкся от престола?",
-                options: ["1907", "1914", "1917", "1918"],
-                correct: 2
-            }
-        ]
-    }
-];
-
-let unlockedLevel = parseInt(localStorage.getItem("historyQuizLevel")) || 1;
-let mistakesCount = parseInt(localStorage.getItem("historyQuizMistakes")) || 0;
-let currentLevelIndex = 0;
-let currentQuestionIndex = 0;
-let confettiAnimationId = null;
-let justUnlockedLevel = null;
-
-const levelScreen = document.getElementById("level-screen");
-const gameScreen = document.getElementById("game-screen");
-const levelClearScreen = document.getElementById("level-clear-screen");
-const failScreen = document.getElementById("fail-screen");
-const winScreen = document.getElementById("win-screen");
-const levelsGrid = document.getElementById("levels-grid");
-
-function showScreen(screen) {
-    levelScreen.classList.remove("active");
-    gameScreen.classList.remove("active");
-    levelClearScreen.classList.remove("active");
-    failScreen.classList.remove("active");
-    winScreen.classList.remove("active");
-    screen.classList.add("active");
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 
-function saveProgress() {
-    localStorage.setItem("historyQuizLevel", unlockedLevel);
-    localStorage.setItem("historyQuizMistakes", mistakesCount);
-}
-
-function renderLevels() {
-    stopConfetti();
-    levelsGrid.innerHTML = "";
-
-    // Добавляем декоративную розу ветров на карту
-    const compass = document.createElement("div");
-    compass.classList.add("compass-rose");
-    compass.textContent = "🧭";
-    levelsGrid.appendChild(compass);
-
-    const offsets = ["12%", "52%", "22%", "56%", "12%"];
-    const wrappers = [];
-
-    for (let i = gameData.length - 1; i >= 0; i--) {
-        const item = gameData[i];
-        const wrapper = document.createElement("div");
-        wrapper.classList.add("level-node-wrapper");
-        wrapper.style.marginLeft = offsets[i % offsets.length];
-
-        const btn = document.createElement("button");
-        btn.classList.add("level-btn");
-        btn.textContent = item.level;
-
-        if (item.level < unlockedLevel) {
-            btn.classList.add("completed");
-        } else if (item.level === unlockedLevel) {
-            btn.classList.add("current");
-            if (justUnlockedLevel === item.level) {
-                btn.classList.add("just-unlocked");
-            }
-        } else {
-            btn.disabled = true;
-        }
-
-        btn.onclick = () => startLevel(i);
-
-        const label = document.createElement("span");
-        label.classList.add("level-label");
-        label.textContent = item.character;
-
-        wrapper.appendChild(btn);
-        wrapper.appendChild(label);
-        levelsGrid.appendChild(wrapper);
-        wrappers.push(wrapper);
+/* === АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ === */
+@media (max-width: 520px) {
+    body {
+        padding: 10px;
     }
 
-    justUnlockedLevel = null;
-    showScreen(levelScreen);
-    drawMapPath(wrappers);
-}
+    .container {
+        padding: 26px 14px;
+    }
 
-function drawMapPath(wrappers) {
-    if (wrappers.length < 2) return;
+    h1 {
+        font-size: 26px;
+    }
 
-    const gridRect = levelsGrid.getBoundingClientRect();
+    .levels-grid {
+        padding: 25px 10px;
+        gap: 45px;
+    }
 
-    for (let i = 0; i < wrappers.length - 1; i++) {
-        const btn1 = wrappers[i].querySelector(".level-btn").getBoundingClientRect();
-        const btn2 = wrappers[i + 1].querySelector(".level-btn").getBoundingClientRect();
+    .level-node-wrapper {
+        width: 115px;
+    }
 
-        const x1 = btn1.left - gridRect.left + btn1.width / 2;
-        const y1 = btn1.top - gridRect.top + btn1.height / 2;
-        const x2 = btn2.left - gridRect.left + btn2.width / 2;
-        const y2 = btn2.top - gridRect.top + btn2.height / 2;
+    .level-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 21px;
+    }
 
-        const length = Math.hypot(x2 - x1, y2 - y1);
-        const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
-
-        const line = document.createElement("div");
-        line.style.position = "absolute";
-        line.style.left = `${x1}px`;
-        line.style.top = `${y1}px`;
-        line.style.width = `${length}px`;
-        line.style.height = "0px";
-        line.style.borderTop = "5px dashed #8c6239";
-        line.style.transformOrigin = "0 50%";
-        line.style.transform = `rotate(${angle}deg)`;
-        line.style.zIndex = "1";
-        line.style.pointerEvents = "none";
-
-        levelsGrid.appendChild(line);
+    .level-label {
+        font-size: 12px;
+        padding: 3px 8px;
     }
 }
-
-function startLevel(index) {
-    currentLevelIndex = index;
-    currentQuestionIndex = 0;
-    loadQuestion();
-    showScreen(gameScreen);
-}
-
-function loadQuestion() {
-    const levelObj = gameData[currentLevelIndex];
-    const questionObj = levelObj.questions[currentQuestionIndex];
-
-    document.getElementById("level-indicator").textContent = `Уровень ${levelObj.level}`;
-document.getElementById("question-counter").textContent = Вопрос ${currentQuestionIndex + 1} из ${levelObj.questions.length};
-document.getElementById("character-img").src = levelObj.image;
-document.getElementById("character-name").textContent = levelObj.character;
-document.getElementById("question-text").textContent = questionObj.text;
-const answersContainer = document.getElementById("answers-container");
-answersContainer.innerHTML = "";
-questionObj.options.forEach((optionText, idx) => {
-const btn = document.createElement("button");
-btn.classList.add("answer-btn");
-btn.textContent = optionText;
-btn.onclick = () => checkAnswer(idx, btn);
-answersContainer.appendChild(btn);
-});
-}
-function checkAnswer(selectedIndex, clickedBtn) {
-const levelObj = gameData[currentLevelIndex];
-const questionObj = levelObj.questions[currentQuestionIndex];
-// Блокируем все кнопки, чтобы нельзя было нажать дважды во время анимации
-const allButtons = document.querySelectorAll(".answer-btn");
-allButtons.forEach(btn => btn.disabled = true);
-if (selectedIndex === questionObj.correct) {
-clickedBtn.classList.add("correct-choice");
-setTimeout(() => {
-currentQuestionIndex++;
-if (currentQuestionIndex < levelObj.questions.length) {
-loadQuestion();
-} else {
-if (levelObj.level === unlockedLevel) {
-unlockedLevel++;
-justUnlockedLevel = unlockedLevel;
-saveProgress();
-}
-showLevelClearScreen(levelObj);
-}
-}, 700);
-} else {
-clickedBtn.classList.add("wrong-choice");
-mistakesCount++;
-saveProgress();
-setTimeout(() => {
-showScreen(failScreen);
-}, 850);
-}
-}
-function showLevelClearScreen(levelObj) {
-document.getElementById("clear-character-name").textContent = levelObj.character;
-document.getElementById("clear-fact-text").textContent = levelObj.fact;
-const nextBtn = document.getElementById("next-level-map-btn");
-if (unlockedLevel > gameData.length) {
-nextBtn.textContent = "Получить Жалованную грамоту";
-} else {
-nextBtn.textContent = "Продолжить путь по карте";
-}
-showScreen(levelClearScreen);
-startGoldConfetti(35);
-}
-function showWinScreen() {
-document.getElementById("final-mistakes").textContent = mistakesCount;
-let rank = "Знаток истории";
-if (mistakesCount === 0) {
-rank = "Великий Император знаний";
-} else if (mistakesCount <= 2) {
-rank = "Советник Империи";
-}
-document.getElementById("final-rank").textContent = rank;
-showScreen(winScreen);
-startGoldConfetti(100);
-}
-document.getElementById("next-level-map-btn").onclick = () => {
-if (unlockedLevel > gameData.length) {
-showWinScreen();
-} else {
-renderLevels();
-}
-};
-document.getElementById("back-to-map-btn").onclick = () => {
-renderLevels();
-};
-document.getElementById("restart-game-btn").onclick = () => {
-unlockedLevel = 1;
-mistakesCount = 0;
-saveProgress();
-renderLevels();
-};
-function startGoldConfetti(count = 90) {
-stopConfetti();
-const canvas = document.getElementById("confetti-canvas");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-const particles = new Array();
-const colors = ["#f5df9d", "#c99a45", "#e6b85c", "#8b1e1e", "#fbf3df"];
-for (let i = 0; i < count; i++) {
-particles.push({
-x: Math.random() * canvas.width,
-y: Math.random() * canvas.height - canvas.height,
-w: Math.random() * 10 + 5,
-h: Math.random() * 6 + 4,
-color: colors[Math.floor(Math.random() * colors.length)],
-speedY: Math.random() * 3 + 1.5,
-speedX: Math.random() * 2 - 1,
-angle: Math.random() * 360
-});
-}
-function update() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-particles.forEach(p => {
-p.y += p.speedY;
-p.x += p.speedX;
-p.angle += 2;
-if (p.y > canvas.height) p.y = -10;
-ctx.save();
-ctx.translate(p.x, p.y);
-ctx.rotate(p.angle * Math.PI / 180);
-ctx.fillStyle = p.color;
-ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-ctx.restore();
-});
-confettiAnimationId = requestAnimationFrame(update);
-}
-update();
-}
-function stopConfetti() {
-if (confettiAnimationId) {
-cancelAnimationFrame(confettiAnimationId);
-confettiAnimationId = null;
-}
-const canvas = document.getElementById("confetti-canvas");
-if (canvas) {
-const ctx = canvas.getContext("2d");
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-}
-window.addEventListener("resize", () => {
-if (levelScreen.classList.contains("active")) {
-renderLevels();
-}
-});
-renderLevels();
