@@ -625,31 +625,20 @@ h1 {
     }
 }
 
-/* === КОМПАКТНЫЙ ЭКРАН ВОПРОСОВ ПРИ ПОВОРОТЕ ТЕЛЕФОНА ВБОК === */
-@media (max-height: 600px) and (orientation: landscape) {
-    body {
-        padding: 4px !important;
-    }
-
-    .container {
-        max-width: 98% !important;
+/* === КОМПАКТНЫЙ ЭКРАН ВОПРОСОВ В ГОРИЗОНТАЛЬНОМ РЕЖИМЕ ТЕЛЕФОНА === */
+@media (max-width: 950px) {
+    .container:not(.view-vertical) {
+        max-width: 96% !important;
         padding: 12px 18px !important;
     }
 
-    .container::before {
-        top: 5px;
-        left: 5px;
-        right: 5px;
-        bottom: 5px;
-    }
-
-    .header {
+    .container:not(.view-vertical) .header {
         margin-bottom: 6px !important;
         padding-bottom: 4px !important;
         font-size: 13px !important;
     }
 
-    .character-card {
+    .container:not(.view-vertical) .character-card {
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -657,31 +646,31 @@ h1 {
         margin-bottom: 8px !important;
     }
 
-    .character-card img {
-        width: 48px !important;
-        height: 48px !important;
+    .container:not(.view-vertical) .character-card img {
+        width: 46px !important;
+        height: 46px !important;
         border-width: 2px !important;
         margin-bottom: 0 !important;
     }
 
-    .character-card h2 {
+    .container:not(.view-vertical) .character-card h2 {
         font-size: 18px !important;
         margin-bottom: 0 !important;
     }
 
-    .question-box p {
+    .container:not(.view-vertical) .question-box p {
         font-size: 15px !important;
         line-height: 1.25 !important;
         margin-bottom: 10px !important;
     }
 
-    .answers-grid {
+    .container:not(.view-vertical) .answers-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 8px !important;
     }
 
-    .answer-btn {
+    .container:not(.view-vertical) .answer-btn {
         padding: 8px 10px !important;
         font-size: 13px !important;
         line-height: 1.2 !important;
