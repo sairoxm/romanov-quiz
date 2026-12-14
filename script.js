@@ -731,11 +731,18 @@ function applyOrientation() {
     }
 }
 
-window.addEventListener("resize", () => {
+function handleScreenChange() {
     applyOrientation();
     if (levelScreen.classList.contains("active")) {
         renderLevels();
     }
+}
+
+window.addEventListener("resize", handleScreenChange);
+
+// Специально для Яндекс Браузера и Safari: ловим сам факт поворота экрана с небольшой паузой
+window.addEventListener("orientationchange", () => {
+    setTimeout(handleScreenChange, 150);
 });
 
 renderLevels();
