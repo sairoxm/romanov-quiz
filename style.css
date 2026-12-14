@@ -500,166 +500,7 @@ h1 {
     z-index: 1;
 }
 
-/* === ВЕРТИКАЛЬНЫЙ РЕЖИМ ДЛЯ СМАРТФОНОВ (ТОЛЬКО ВЕРТИКАЛЬНО) === */
-@media (max-width: 900px) {
-    body {
-        padding: 12px;
-    }
-
-    .container {
-        max-width: 500px;
-        padding: 28px 16px;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-
-    .subtitle {
-        font-size: 17px;
-    }
-
-    /* Возвращаем вертикальную карту снизу вверх для телефона */
-    .levels-grid {
-        height: auto;
-        flex-direction: column;
-        padding: 28px 12px;
-        gap: 48px;
-    }
-
-    .compass-rose {
-        top: auto;
-        bottom: 16px;
-        right: 16px;
-    }
-
-    .level-node-wrapper {
-        width: auto;
-        transform: none !important;
-    }
-
-    .level-node-wrapper:nth-child(even) {
-        align-self: flex-start;
-        margin-left: 10px !important;
-    }
-
-    .level-node-wrapper:nth-child(odd) {
-        align-self: flex-end;
-        margin-right: 10px !important;
-    }
-
-    .level-btn {
-        width: 64px;
-        height: 64px;
-        font-size: 23px;
-    }
-
-    .level-label {
-        font-size: 14px;
-        padding: 4px 10px;
-    }
-
-    /* На телефоне ответы идут в 1 колонку */
-    .answers-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .character-card h2 {
-        font-size: 27px;
-    }
-
-    .question-box p {
-        font-size: 20px;
-    }
-
-    .answer-btn, .btn-primary {
-        font-size: 18px;
-        padding: 15px 16px;
-    }
-
-    .certificate {
-        padding: 24px 16px;
-    }
-
-    .cert-header {
-        font-size: 26px;
-        letter-spacing: 1.5px;
-    }
-
-    .cert-text {
-        font-size: 18px;
-    }
-
-    .cert-stats {
-        flex-direction: column;
-        gap: 14px;
-    }
-
-    .stat-value {
-        font-size: 22px;
-    }
-}
-
-/* === КОМПАКТНЫЙ ГОРИЗОНТАЛЬНЫЙ РЕЖИМ ПРИ ПОВОРОТЕ ТЕЛЕФОНА === */
-@media (max-height: 500px) and (orientation: landscape) {
-    body {
-        padding: 8px;
-    }
-
-    .container {
-        padding: 20px 24px;
-    }
-
-    h1 {
-        font-size: 26px;
-        margin-bottom: 6px;
-    }
-
-    .subtitle {
-        font-size: 14px;
-        margin-bottom: 12px;
-    }
-
-    .levels-grid {
-        height: 200px;
-        padding: 15px 20px;
-    }
-
-    .level-btn {
-        width: 58px;
-        height: 58px;
-        font-size: 20px;
-    }
-
-    .level-label {
-        font-size: 12px;
-        padding: 3px 8px;
-    }
-
-    .character-card img {
-        width: 100px;
-        height: 100px;
-        margin-bottom: 8px;
-    }
-
-    .character-card h2 {
-        font-size: 22px;
-        margin-bottom: 10px;
-    }
-
-    .question-box p {
-        font-size: 18px;
-        margin-bottom: 14px;
-    }
-
-    .answer-btn, .btn-primary {
-        padding: 12px 14px;
-        font-size: 16px;
-    }
-}
-
-/* === ПЕРЕКЛЮЧЕНИЕ ОРИЕНТАЦИИ ПО КЛИКУ НА КОМПАС === */
+/* === КЛИКАБЕЛЬНЫЙ КОМПАС === */
 .compass-rose {
     pointer-events: auto !important;
     cursor: pointer;
@@ -673,86 +514,110 @@ h1 {
     background-color: rgba(251, 243, 223, 0.6);
 }
 
-/* Принудительный вертикальный вид на ПК при нажатии на компас */
-.container.force-vertical {
-    max-width: 540px;
+/* === ВЕРТИКАЛЬНЫЙ РЕЖИМ (УПРАВЛЯЕТСЯ ИЗ JS) === */
+.container.view-vertical {
+    max-width: 520px;
 }
 
-.container.force-vertical .levels-grid {
+.container.view-vertical .levels-grid {
     height: auto;
     flex-direction: column;
-    padding: 30px 18px;
+    padding: 30px 16px;
     gap: 48px;
 }
 
-.container.force-vertical .compass-rose {
+.container.view-vertical .compass-rose {
     top: auto;
-    bottom: 18px;
-    right: 18px;
+    bottom: 16px;
+    right: 16px;
 }
 
-.container.force-vertical .level-node-wrapper {
+.container.view-vertical .level-node-wrapper {
     width: auto;
     transform: none !important;
 }
 
-.container.force-vertical .level-node-wrapper:nth-child(even) {
+.container.view-vertical .level-node-wrapper:nth-child(even) {
     align-self: flex-start;
-    margin-left: 16px !important;
+    margin-left: 14px !important;
 }
 
-.container.force-vertical .level-node-wrapper:nth-child(odd) {
+.container.view-vertical .level-node-wrapper:nth-child(odd) {
     align-self: flex-end;
-    margin-right: 16px !important;
+    margin-right: 14px !important;
 }
 
-/* === ПРИНУДИТЕЛЬНЫЙ ГОРИЗОНТАЛЬНЫЙ ВИД ПО КЛИКУ НА КОМПАС (ДЛЯ ТЕЛЕФОНОВ) === */
+/* === АДАПТАЦИЯ ПОД ЭКРАН ТЕЛЕФОНА === */
 @media (max-width: 900px) {
-    .container.force-horizontal {
-        max-width: 100%;
-        padding: 20px 10px;
+    body {
+        padding: 10px;
     }
 
-    .container.force-horizontal .levels-grid {
-        height: 210px;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 10px;
-        gap: 0;
+    .container {
+        padding: 24px 14px;
     }
 
-    .container.force-horizontal .compass-rose {
-        top: 10px;
-        bottom: auto;
-        right: 10px;
-        width: 54px;
-        height: 54px;
+    h1 {
         font-size: 28px;
     }
 
-    .container.force-horizontal .level-node-wrapper {
-        width: 19%;
-        margin: 0 !important;
-        align-self: center !important;
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 16px;
     }
 
-    .container.force-horizontal .level-node-wrapper:nth-child(even) {
+    .answers-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .character-card h2 {
+        font-size: 26px;
+    }
+
+    .question-box p {
+        font-size: 19px;
+    }
+
+    .answer-btn, .btn-primary {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    /* Компактный горизонтальный вид при повороте телефона или клике на компас */
+    .container:not(.view-vertical) .levels-grid {
+        height: 205px;
+        padding: 15px 10px;
+    }
+
+    .container:not(.view-vertical) .compass-rose {
+        top: 10px;
+        right: 10px;
+        width: 52px;
+        height: 52px;
+        font-size: 26px;
+    }
+
+    .container:not(.view-vertical) .level-node-wrapper {
+        width: 19%;
+    }
+
+    .container:not(.view-vertical) .level-node-wrapper:nth-child(even) {
         transform: translateY(24px) !important;
     }
 
-    .container.force-horizontal .level-node-wrapper:nth-child(odd) {
+    .container:not(.view-vertical) .level-node-wrapper:nth-child(odd) {
         transform: translateY(-24px) !important;
     }
 
-    .container.force-horizontal .level-btn {
+    .container:not(.view-vertical) .level-btn {
         width: 44px;
         height: 44px;
         font-size: 17px;
         border-width: 3px;
     }
 
-    .container.force-horizontal .level-label {
+    .container:not(.view-vertical) .level-label {
         font-size: 9px;
         padding: 2px 4px;
         white-space: normal;

@@ -406,6 +406,7 @@ let currentQuestionIndex = 0;
 let activeQuestions = new Array();
 let confettiAnimationId = null;
 let justUnlockedLevel = null;
+let manualOrientation = null; // Хранит ручной выбор до перезагрузки страницы
 
 const levelScreen = document.getElementById("level-screen");
 const gameScreen = document.getElementById("game-screen");
@@ -443,21 +444,22 @@ function renderLevels() {
     stopConfetti();
     levelsGrid.innerHTML = "";
 
+        // Применяем автоматическую или зафиксированную компасом ориентацию
+    applyOrientation();
+
     const compass = document.createElement("div");
     compass.classList.add("compass-rose");
     compass.textContent = "🧭";
-    compass.title = "Нажмите, чтобы сменить вид карты (горизонтальный / вертикальный)";
-        compass.onclick = () => {
+    compass.title = "Нажмите, чтобы зафиксировать другой вид карты";
+    compass.onclick = () => {
         sounds.click();
         const container = document.querySelector(".container");
-        if (window.innerWidth <= 900) {
-            container.classList.toggle("force-horizontal");
-        } else {
-            container.classList.toggle("force-vertical");
-        }
+        const isCurrentlyVertical = container.classList.contains("view-vertical");
+        manualOrientation = isCurrentlyVertical ? "horizontal" : "vertical";
         renderLevels();
     };
     levelsGrid.appendChild(compass);
+
 
 
     const offsets = new Array("12%", "52%", "22%", "56%", "12%");
@@ -714,9 +716,26 @@ function stopConfetti() {
     }
 }
 
-window.addEventListener("resize", () => {
-if (levelScreen.classList.contains("active")) {
-renderLevels();
+function applyOrientation() {
+    const container = document.querySelector(".container");
+    if (manualOrientation === "vertical") {
+        container.classList.add("view-vertical");
+    } else if (manualOrientation === "horizontal") {
+        container.classList.remove("view-vertical");
+    } else {
+        if (window.innerHeight > window.innerWidth) {
+            container.classList.add("view-vertical");
+        } else {
+            container.classList.remove("view-vertical");
+        }
+    }
 }
+
+window.addEventListener("resize", () => {
+    applyOrientation();
+    if (levelScreen.classList.contains("active")) {
+        renderLevels();
+    }
 });
+
 renderLevels();
