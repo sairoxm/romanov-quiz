@@ -626,64 +626,64 @@ h1 {
 }
 
 /* === КОМПАКТНЫЙ ЭКРАН ВОПРОСОВ ПРИ ПОВОРОТЕ ТЕЛЕФОНА ВБОК === */
-@media (max-height: 520px) and (orientation: landscape) {
+@media (max-height: 600px) and (orientation: landscape) {
     body {
-        padding: 6px;
+        padding: 4px !important;
     }
 
     .container {
-        max-width: 96%;
-        padding: 14px 20px;
+        max-width: 98% !important;
+        padding: 12px 18px !important;
     }
 
     .container::before {
-        top: 6px;
-        left: 6px;
-        right: 6px;
-        bottom: 6px;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        bottom: 5px;
     }
 
     .header {
-        margin-bottom: 8px;
-        padding-bottom: 6px;
-        font-size: 14px;
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+        font-size: 13px !important;
     }
 
-    /* Ставим портрет и имя персонажа компактно в одну строку */
     .character-card {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        margin-bottom: 10px;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        margin-bottom: 8px !important;
     }
 
     .character-card img {
-        width: 56px;
-        height: 56px;
-        border-width: 3px;
-        margin-bottom: 0;
+        width: 48px !important;
+        height: 48px !important;
+        border-width: 2px !important;
+        margin-bottom: 0 !important;
     }
 
     .character-card h2 {
-        font-size: 20px;
-        margin-bottom: 0;
+        font-size: 18px !important;
+        margin-bottom: 0 !important;
     }
 
     .question-box p {
-        font-size: 16px;
-        line-height: 1.3;
-        margin-bottom: 12px;
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        margin-bottom: 10px !important;
     }
 
-    /* Сетка ответов 2x2 вместо одного длинного столбца */
     .answers-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
     }
 
     .answer-btn {
-        padding: 10px 12px;
-        font-size: 14px;
+        padding: 8px 10px !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
     }
 }
