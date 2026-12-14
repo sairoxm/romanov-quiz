@@ -15,17 +15,18 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 24px;
     overflow-x: hidden;
 }
 
+/* Широкий горизонтальный свиток для ПК */
 .container {
     background-color: #f4e8cc;
     background-image: radial-gradient(circle, #fbf3df 0%, #e4cfa3 100%);
-    padding: 42px 38px;
-    border-radius: 14px;
+    padding: 46px 50px;
+    border-radius: 16px;
     width: 100%;
-    max-width: 720px;
+    max-width: 1020px;
     border: 4px solid #7a522c;
     box-shadow: 
         inset 0 0 35px rgba(122, 82, 44, 0.35),
@@ -38,21 +39,21 @@ body {
 .container::before {
     content: "";
     position: absolute;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
     border: 1.5px solid rgba(140, 98, 57, 0.55);
-    border-radius: 8px;
+    border-radius: 10px;
     pointer-events: none;
 }
 
 .container::after {
     content: "✦";
     position: absolute;
-    top: 14px;
-    left: 16px;
-    font-size: 16px;
+    top: 16px;
+    left: 18px;
+    font-size: 20px;
     color: #9c6b30;
     pointer-events: none;
 }
@@ -74,9 +75,9 @@ body {
 }
 
 h1 {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: #5c1a1b;
-    font-size: 34px;
+    font-size: 40px;
     letter-spacing: 0.5px;
     text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.7);
 }
@@ -87,26 +88,27 @@ h1 {
 
 .clear-title {
     color: #3e6b48;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
 .clear-subtitle {
     color: #5c1a1b;
-    font-size: 22px;
-    margin-bottom: 18px;
+    font-size: 28px;
+    margin-bottom: 20px;
 }
 
 .subtitle {
-    margin-bottom: 22px;
+    margin-bottom: 26px;
     color: #5a422e;
-    font-size: 16px;
+    font-size: 20px;
     font-style: italic;
 }
 
+/* === ЭКРАН ПОБЕДЫ НА УРОВНЕ === */
 .level-clear-badge {
-    width: 92px;
-    height: 92px;
-    margin: 0 auto 15px;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #f5df9d, #c99a45);
     border: 4px solid #3e6b48;
@@ -118,7 +120,7 @@ h1 {
 }
 
 .star-icon {
-    font-size: 42px;
+    font-size: 48px;
     animation: floatCrown 2s ease-in-out infinite;
 }
 
@@ -136,35 +138,37 @@ h1 {
 .fact-box {
     background-color: #fbf3df;
     border: 2px solid #c99a45;
-    border-radius: 10px;
-    padding: 18px 20px;
-    margin: 15px 0 5px;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 18px 0 8px;
     box-shadow: inset 0 0 12px rgba(140, 98, 57, 0.15);
 }
 
 .fact-label {
     display: block;
-    font-size: 12px;
+    font-size: 15px;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: #8c6239;
     font-weight: bold;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .fact-box p {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 21px;
+    line-height: 1.55;
     color: #3b2718;
     font-style: italic;
 }
 
+/* === ГОРИЗОНТАЛЬНАЯ КАРТА УРОВНЕЙ ДЛЯ ПК (СЛЕВА НАПРАВО) === */
 .levels-grid {
     position: relative;
     width: 100%;
-    max-width: 460px;
-    margin: 10px auto 0;
-    padding: 32px 20px;
+    max-width: 900px;
+    height: 290px;
+    margin: 15px auto 0;
+    padding: 25px 35px;
     background-color: #ead7b0;
     background-image: 
         radial-gradient(circle at 20% 25%, rgba(114, 140, 90, 0.2) 0%, transparent 45%),
@@ -175,24 +179,25 @@ h1 {
     border-radius: 16px;
     box-shadow: inset 0 0 24px rgba(92, 58, 28, 0.3);
     display: flex;
-    flex-direction: column;
-    gap: 55px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
     overflow: hidden;
 }
 
 .compass-rose {
     position: absolute;
-    bottom: 18px;
-    right: 22px;
-    width: 86px;
-    height: 86px;
+    top: 16px;
+    right: 20px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
     border: 2px dashed rgba(140, 98, 57, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     color: rgba(140, 98, 57, 0.35);
-    font-size: 46px;
+    font-size: 40px;
     pointer-events: none;
     user-select: none;
     z-index: 1;
@@ -201,28 +206,39 @@ h1 {
 .compass-rose::after {
     content: "N";
     position: absolute;
-    top: -14px;
+    top: -13px;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
 }
+
 .level-node-wrapper {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 150px;
+    margin-left: 0 !important;
+    width: 155px;
+}
+
+/* Волна вверх-вниз на горизонтальной карте ПК */
+.level-node-wrapper:nth-child(even) {
+    transform: translateY(34px);
+}
+
+.level-node-wrapper:nth-child(odd) {
+    transform: translateY(-34px);
 }
 
 .level-btn {
-    width: 70px;
-    height: 70px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     border: 4px solid #8c6239;
     background: radial-gradient(circle at 30% 30%, #f5df9d, #c99a45);
     color: #3b2718;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 6px 12px rgba(43, 27, 16, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6);
@@ -273,32 +289,33 @@ h1 {
 }
 
 .level-label {
-    margin-top: 8px;
-    padding: 4px 12px;
+    margin-top: 10px;
+    padding: 5px 12px;
     background-color: #fbf3df;
-    border: 1px solid #8c6239;
+    border: 1.5px solid #8c6239;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
     color: #3b2718;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
     white-space: nowrap;
 }
 
+/* === ИГРОВОЙ ЭКРАН (УВЕЛИЧЕННЫЙ ТЕКСТ И СЕТКА 2x2 НА ПК) === */
 .header {
     display: flex;
     justify-content: space-between;
     margin-bottom: 24px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(140, 98, 57, 0.35);
-    font-size: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(140, 98, 57, 0.35);
+    font-size: 18px;
     font-weight: bold;
     color: #704e32;
 }
 
 .character-card img {
-    width: 156px;
-    height: 156px;
+    width: 170px;
+    height: 170px;
     object-fit: cover;
     border-radius: 50%;
     border: 5px solid #c99a45;
@@ -309,30 +326,32 @@ h1 {
 
 .character-card h2 {
     margin-bottom: 20px;
-    font-size: 26px;
+    font-size: 32px;
     color: #4a1c17;
 }
 
 .question-box p {
-    font-size: 20px;
-    margin-bottom: 24px;
+    font-size: 24px;
+    margin-bottom: 26px;
     line-height: 1.5;
     color: #2b1b10;
+    font-weight: bold;
 }
 
+/* На ПК варианты ответов идут в 2 колонки, чтобы экран был широким */
 .answers-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
 }
 
 .answer-btn, .btn-primary {
-    padding: 15px 20px;
+    padding: 18px 22px;
     border: 2px solid #8c6239;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: #ead7b0;
     color: #3b2718;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -342,7 +361,7 @@ h1 {
 .answer-btn:hover:not(:disabled) {
     background-color: #8c6239;
     color: #fbf3df;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 .answer-btn:disabled {
@@ -375,38 +394,40 @@ h1 {
     background-color: #5c1a1b;
     border-color: #3b0d0e;
     color: #fbf3df;
-    margin-top: 25px;
+    margin-top: 28px;
     width: 100%;
+    font-size: 21px;
 }
 
 .btn-primary:hover {
     background-color: #7a2325;
 }
 
+/* === ФИНАЛЬНАЯ ГРАМОТА (КРУПНЫЙ ТЕКСТ) === */
 .certificate {
-    border: 4px double #8c6239;
+    border: 5px double #8c6239;
     background-color: #fbf3df;
-    padding: 30px 25px;
-    border-radius: 8px;
+    padding: 36px 34px;
+    border-radius: 10px;
     position: relative;
     box-shadow: inset 0 0 20px rgba(140, 98, 57, 0.2);
 }
 
 .cert-header {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: bold;
     letter-spacing: 3px;
     color: #5c1a1b;
     border-bottom: 2px solid #c99a45;
-    padding-bottom: 12px;
-    margin-bottom: 18px;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
 }
 
 .cert-text {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 22px;
+    line-height: 1.65;
     color: #3b2718;
-    margin-bottom: 22px;
+    margin-bottom: 26px;
     font-style: italic;
 }
 
@@ -414,33 +435,34 @@ h1 {
     display: flex;
     justify-content: space-around;
     background-color: #efe0c1;
-    padding: 14px;
-    border-radius: 8px;
-    border: 1px solid #c99a45;
-    margin-bottom: 20px;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1.5px solid #c99a45;
+    margin-bottom: 24px;
 }
 
 .stat-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .stat-label {
-    font-size: 13px;
+    font-size: 16px;
     color: #704e32;
     text-transform: uppercase;
+    font-weight: bold;
 }
 
 .stat-value {
-    font-size: 19px;
+    font-size: 25px;
     font-weight: bold;
     color: #5c1a1b;
 }
 
 .wax-seal {
-    width: 96px;
-    height: 96px;
+    width: 112px;
+    height: 112px;
     margin: 10px auto 0;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #a82828, #631111);
@@ -455,11 +477,11 @@ h1 {
 
 .wax-seal span {
     color: #f5df9d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
     border: 1px solid rgba(245, 223, 157, 0.5);
-    padding: 4px;
+    padding: 5px;
     border-radius: 4px;
 }
 
@@ -478,49 +500,208 @@ h1 {
     z-index: 1;
 }
 
-/* === АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ === */
-@media (max-width: 520px) {
+/* === ВЕРТИКАЛЬНЫЙ РЕЖИМ ДЛЯ СМАРТФОНОВ (ТОЛЬКО ВЕРТИКАЛЬНО) === */
+@media (max-width: 900px) and (orientation: portrait) {
     body {
-        padding: 10px;
+        padding: 12px;
     }
 
     .container {
-        padding: 26px 14px;
+        max-width: 500px;
+        padding: 28px 16px;
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 30px;
     }
 
+    .subtitle {
+        font-size: 17px;
+    }
+
+    /* Возвращаем вертикальную карту снизу вверх для телефона */
     .levels-grid {
-        padding: 25px 10px;
-        gap: 45px;
+        height: auto;
+        flex-direction: column;
+        padding: 28px 12px;
+        gap: 48px;
+    }
+
+    .compass-rose {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
     }
 
     .level-node-wrapper {
         width: auto;
-        margin-left: 0 !important;
+        transform: none !important;
     }
 
     .level-node-wrapper:nth-child(even) {
         align-self: flex-start;
-        margin-left: 8px !important;
+        margin-left: 10px !important;
     }
 
     .level-node-wrapper:nth-child(odd) {
         align-self: flex-end;
-        margin-right: 8px !important;
+        margin-right: 10px !important;
     }
 
+    .level-btn {
+        width: 64px;
+        height: 64px;
+        font-size: 23px;
+    }
+
+    .level-label {
+        font-size: 14px;
+        padding: 4px 10px;
+    }
+
+    /* На телефоне ответы идут в 1 колонку */
+    .answers-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .character-card h2 {
+        font-size: 27px;
+    }
+
+    .question-box p {
+        font-size: 20px;
+    }
+
+    .answer-btn, .btn-primary {
+        font-size: 18px;
+        padding: 15px 16px;
+    }
+
+    .certificate {
+        padding: 24px 16px;
+    }
+
+    .cert-header {
+        font-size: 26px;
+        letter-spacing: 1.5px;
+    }
+
+    .cert-text {
+        font-size: 18px;
+    }
+
+    .cert-stats {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+}
+
+/* === КОМПАКТНЫЙ ГОРИЗОНТАЛЬНЫЙ РЕЖИМ ПРИ ПОВОРОТЕ ТЕЛЕФОНА === */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 20px 24px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .levels-grid {
+        height: 200px;
+        padding: 15px 20px;
+    }
 
     .level-btn {
-        width: 60px;
-        height: 60px;
-        font-size: 21px;
+        width: 58px;
+        height: 58px;
+        font-size: 20px;
     }
 
     .level-label {
         font-size: 12px;
         padding: 3px 8px;
     }
+
+    .character-card img {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 8px;
+    }
+
+    .character-card h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .question-box p {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .answer-btn, .btn-primary {
+        padding: 12px 14px;
+        font-size: 16px;
+    }
+}
+
+/* === ПЕРЕКЛЮЧЕНИЕ ОРИЕНТАЦИИ ПО КЛИКУ НА КОМПАС === */
+.compass-rose {
+    pointer-events: auto !important;
+    cursor: pointer;
+    transition: transform 0.4s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.compass-rose:hover {
+    transform: rotate(45deg) scale(1.12);
+    border-color: #8b1e1e;
+    color: #8b1e1e;
+    background-color: rgba(251, 243, 223, 0.6);
+}
+
+/* Принудительный вертикальный вид на ПК при нажатии на компас */
+.container.force-vertical {
+    max-width: 540px;
+}
+
+.container.force-vertical .levels-grid {
+    height: auto;
+    flex-direction: column;
+    padding: 30px 18px;
+    gap: 48px;
+}
+
+.container.force-vertical .compass-rose {
+    top: auto;
+    bottom: 18px;
+    right: 18px;
+}
+
+.container.force-vertical .level-node-wrapper {
+    width: auto;
+    transform: none !important;
+}
+
+.container.force-vertical .level-node-wrapper:nth-child(even) {
+    align-self: flex-start;
+    margin-left: 16px !important;
+}
+
+.container.force-vertical .level-node-wrapper:nth-child(odd) {
+    align-self: flex-end;
+    margin-right: 16px !important;
 }

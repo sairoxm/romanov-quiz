@@ -446,7 +446,14 @@ function renderLevels() {
     const compass = document.createElement("div");
     compass.classList.add("compass-rose");
     compass.textContent = "🧭";
+    compass.title = "Нажмите, чтобы сменить вид карты (горизонтальный / вертикальный)";
+    compass.onclick = () => {
+        sounds.click();
+        document.querySelector(".container").classList.toggle("force-vertical");
+        renderLevels();
+    };
     levelsGrid.appendChild(compass);
+
 
     const offsets = new Array("12%", "52%", "22%", "56%", "12%");
     const wrappers = new Array();
