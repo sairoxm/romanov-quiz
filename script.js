@@ -447,9 +447,14 @@ function renderLevels() {
     compass.classList.add("compass-rose");
     compass.textContent = "🧭";
     compass.title = "Нажмите, чтобы сменить вид карты (горизонтальный / вертикальный)";
-    compass.onclick = () => {
+        compass.onclick = () => {
         sounds.click();
-        document.querySelector(".container").classList.toggle("force-vertical");
+        const container = document.querySelector(".container");
+        if (window.innerWidth <= 900) {
+            container.classList.toggle("force-horizontal");
+        } else {
+            container.classList.toggle("force-vertical");
+        }
         renderLevels();
     };
     levelsGrid.appendChild(compass);

@@ -501,7 +501,7 @@ h1 {
 }
 
 /* === ВЕРТИКАЛЬНЫЙ РЕЖИМ ДЛЯ СМАРТФОНОВ (ТОЛЬКО ВЕРТИКАЛЬНО) === */
-@media (max-width: 900px) and (orientation: portrait) {
+@media (max-width: 900px) {
     body {
         padding: 12px;
     }
@@ -704,4 +704,58 @@ h1 {
 .container.force-vertical .level-node-wrapper:nth-child(odd) {
     align-self: flex-end;
     margin-right: 16px !important;
+}
+
+/* === ПРИНУДИТЕЛЬНЫЙ ГОРИЗОНТАЛЬНЫЙ ВИД ПО КЛИКУ НА КОМПАС (ДЛЯ ТЕЛЕФОНОВ) === */
+@media (max-width: 900px) {
+    .container.force-horizontal {
+        max-width: 100%;
+        padding: 20px 10px;
+    }
+
+    .container.force-horizontal .levels-grid {
+        height: 210px;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 10px;
+        gap: 0;
+    }
+
+    .container.force-horizontal .compass-rose {
+        top: 10px;
+        bottom: auto;
+        right: 10px;
+        width: 54px;
+        height: 54px;
+        font-size: 28px;
+    }
+
+    .container.force-horizontal .level-node-wrapper {
+        width: 19%;
+        margin: 0 !important;
+        align-self: center !important;
+    }
+
+    .container.force-horizontal .level-node-wrapper:nth-child(even) {
+        transform: translateY(24px) !important;
+    }
+
+    .container.force-horizontal .level-node-wrapper:nth-child(odd) {
+        transform: translateY(-24px) !important;
+    }
+
+    .container.force-horizontal .level-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+        border-width: 3px;
+    }
+
+    .container.force-horizontal .level-label {
+        font-size: 9px;
+        padding: 2px 4px;
+        white-space: normal;
+        line-height: 1.1;
+    }
 }
